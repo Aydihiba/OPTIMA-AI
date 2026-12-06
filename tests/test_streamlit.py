@@ -61,12 +61,7 @@ class StreamlitWorkflow(unittest.TestCase):
         self.assertEqual(len(app.get("plotly_chart")), 5)
         self.assertIn("Open the spreadsheet optimizer", [element.value for element in app.page_link])
 
-        app.checkbox(key="assistant_sensitive").check()
-        next(button for button in app.button if button.label == "Find My Best Solution").click().run()
-        self.assertFalse(app.exception)
-        self.assertIn("Use an approved internal workflow for sensitive information.",
-                      [element.value for element in app.info])
-        self.assertFalse(app.get("plotly_chart"))
+        self.assertFalse(app.checkbox)
 
     def test_content_options_follow_task(self):
         self.assertEqual(set(TASK_CONTENTS), set(TASKS))
@@ -86,6 +81,7 @@ class StreamlitWorkflow(unittest.TestCase):
 
         app.switch_page("views/optimizer.py").run()
         app.segmented_control(key="optimizer_tool").set_value("Prompt builder").run()
+        self.assertFalse(app.checkbox)
         app.selectbox(key="prompt_task").select("Write or debug code").run()
         self.assertEqual(app.selectbox(key="prompt_content").options, [PLAIN_TEXT, NO_FILE])
         self.assertFalse(app.exception)

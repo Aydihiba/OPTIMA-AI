@@ -10,7 +10,7 @@ from src.task_analyzer import FILE_WARNING, Request, analyze
 from src.training_ui import training_cards
 from src.ui import get_data, metric_labels, metric_row, paired_chart, score_text, score_unit, task_content_fields
 
-FORM_FIELDS = ("task", "content", "description", "output", "urgency", "sensitive")
+FORM_FIELDS = ("task", "content", "description", "output", "urgency")
 
 
 def clear_recommendation():
@@ -26,11 +26,9 @@ def submit_request():
         clear_recommendation()
         return
     st.session_state.pop("training_model", None)
-    st.session_state.assistant_plan = analyze(Request(**values))
-    if values["sensitive"]:
-        values["description"] = ""
-        st.session_state["assistant_description"] = ""
-    st.session_state.assistant_request = Request(**values)
+    request = Request(**values)
+    st.session_state.assistant_plan = analyze(request)
+    st.session_state.assistant_request = request
 
 
 st.title("Smart AI Assistant")
@@ -43,7 +41,6 @@ with st.form("task_form"):
     left, right = st.columns(2)
     left.selectbox("What output would you like?", OUTPUTS, key="assistant_output", filter_mode=None)
     right.selectbox("Urgency", ("Normal", "Urgent"), key="assistant_urgency", filter_mode=None)
-    st.checkbox("My content contains sensitive or personal information.", key="assistant_sensitive")
     st.form_submit_button("Find My Best Solution", type="primary", icon=":material/arrow_forward:",
                           on_click=submit_request)
 

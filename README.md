@@ -1,11 +1,10 @@
-# EcoWork AI
+# OPTIMA
 
-**Smart & Sustainable Administration**  
-MindShift 3.0 AI & Environmental Sustainability Hackathon
+**Smart & Sustainable Administration**
 
-Administrative employees often have to choose between a manual process and a model without comparable evidence on quality, speed or impact. EcoWork AI helps Tunisian public-service teams, office workers and small businesses choose a workflow, prepare the input and review the estimated trade-offs.
+Administrative employees often have to choose between a manual process and a model without comparable evidence on quality, speed or impact. OPTIMA helps Tunisian public-service teams, office workers and small businesses choose a workflow, prepare the input and review the estimated trade-offs.
 
-The MindShift 3.0 challenge asks teams to address a real problem, use the supplied data and compare with a defined reference. EcoWork AI screens models against task-specific benchmark and latency requirements, then minimizes estimated carbon for comparable observations. Routine spreadsheet work can use the built-in optimizer.
+OPTIMA screens models against task-specific benchmark and latency requirements, then minimizes estimated carbon for comparable observations. Routine spreadsheet work can use the built-in optimizer.
 
 ## Run on Windows
 
@@ -19,7 +18,7 @@ python -m venv .venv
 
 Open `http://127.0.0.1:8501`. If the packages are already installed, use `python -m streamlit run app.py --server.address=127.0.0.1`.
 
-Keep the official CSV next to `app.py`. The loader accepts `master_environmental_dataset.csv` or the supplied `master_environmental_dataset (1).csv`. Both names are covered by the repository ignore rules. The challenge brief supplied in this workspace is the French edition.
+Keep the environmental CSV next to `app.py`. The loader accepts `master_environmental_dataset.csv` or the supplied `master_environmental_dataset (1).csv`. Both names are covered by the repository ignore rules.
 
 ## Demo walkthrough
 
@@ -52,7 +51,7 @@ The source contained zero exact duplicate rows and zero invalid core identity/da
 
 ## Methodology
 
-1. Map the employee’s task to a benchmark, a minimum score, an approximate output category and a maximum estimated response time. These are product assumptions. Urgent requests halve the time limit. For basic tabular operations, the assistant offers an optional AI model alongside spreadsheet tools. Sensitive tasks use approved internal workflows.
+1. Map the employee’s task to a benchmark, a minimum score, an approximate output category and a maximum estimated response time. These are product assumptions. Urgent requests halve the time limit. For basic tabular operations, the assistant offers an optional AI model alongside spreadsheet tools.
 2. Use the most recent snapshot with the chosen output category and show its date. Reject missing essentials and unresolved observations from model screening. Image-input recommendations require verified platform-specific input evidence.
 3. Estimate response time as `First AnswerToken (s) + Query Length / MedianTokens/s`. This covers model response time. File preparation, review and total employee time fall outside the estimate.
 4. Filter by minimum quality and maximum time, then sort by ascending carbon, energy and water, descending benchmark score, ascending response time and stable identity fields. The default baseline is the highest-quality observation among the same eligible candidates. Ties follow the recommendation order. An explicitly chosen usual model can be displayed for the same date and length, with a warning if it fails eligibility.
@@ -89,7 +88,7 @@ The assistant needs only task selections and a general description. The app neve
 
 The training catalogue reads `data/ai_model_training_dataset.csv` alongside `data/formations.csv`. The supplied dataset maps 82 model names to 10 distinct resources. The assistant shows training linked to the recommended model. The training page lets users choose one model and shows the source’s coverage notes. `data/model_capabilities.csv` stores exact model name or API ID, documented platform, `input` capability, format, `verified` status, official HTTPS evidence and ISO verification date. Office formats can be prepared as excerpts or tables. The environmental dataset alone provides no evidence of direct file support.
 
-MIT covers the team’s original code. The supplied CSV and challenge brief are third-party materials. Confirm redistribution rights before sharing either file publicly.
+MIT covers the team’s original code. Confirm redistribution rights before sharing supplied third-party data or documents publicly.
 
 ## Future work
 

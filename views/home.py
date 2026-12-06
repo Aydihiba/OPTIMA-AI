@@ -6,7 +6,7 @@ from src.ui import get_data, metric_row
 st.html(ROOT / "assets" / "style.css")
 st.html("""
 <header class="eco-hero">
-  <p>MindShift 3.0 · Smart &amp; Sustainable Administration</p>
+  <p>OPTIMA · Smart &amp; Sustainable Administration</p>
   <h1>Work Smarter. Prompt Less.<br><span class="eco-accent">Impact Less.</span></h1>
   <p>Your intelligent assistant for smarter, faster and more sustainable professional workflows.</p>
 </header>

@@ -73,7 +73,7 @@ def spreadsheet_tool():
         st.dataframe(cleaned.head(100), hide_index=True,
                      alt="Preview of the export copy after the selected sorting and duplicate options.")
         extension = ".xlsx" if output == "Excel" else ".csv"
-        st.download_button("Download cleaned copy", export_table(cleaned, extension), f"ecowork-cleaned{extension}",
+        st.download_button("Download cleaned copy", export_table(cleaned, extension), f"optima-cleaned{extension}",
                            mime=("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if output == "Excel" else "text/csv"),
                            key="optimizer_export", icon=":material/download:")
     except (TypeError, ValueError, OverflowError):
@@ -108,12 +108,10 @@ elif tool == "Prompt builder":
     with st.form("standalone_prompt"):
         output = st.selectbox("Expected output", OUTPUTS, filter_mode=None)
         description = st.text_area("Request", max_chars=3000, help="Leave out personal details and confidential data.")
-        sensitive = st.checkbox("My content contains sensitive or personal information.")
         submit = st.form_submit_button("Generate optimized prompt", type="primary")
     if submit:
-        request = Request(task, content, description, output, sensitive=sensitive)
-        st.session_state.optimizer_prompt = (Request(task, content, "" if sensitive else description, output,
-                                                      sensitive=sensitive), analyze(request))
+        request = Request(task, content, description, output)
+        st.session_state.optimizer_prompt = (request, analyze(request))
     if "optimizer_prompt" in st.session_state:
         saved, plan = st.session_state.optimizer_prompt
         st.info(PREPARATION[saved.content])

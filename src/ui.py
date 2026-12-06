@@ -67,7 +67,7 @@ def metric_row(entries):
 def prompt_box(request, plan, key):
     prompt = generate(request, plan)
     st.code(prompt, language=None, wrap_lines=True)
-    st.download_button("Download optimized prompt", prompt, "ecowork-prompt.txt",
+    st.download_button("Download optimized prompt", prompt, "optima-prompt.txt",
                        "text/plain", key=key, icon=":material/download:")
 
 
