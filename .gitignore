@@ -1,0 +1,15 @@
+.venv/
+venv/
+.vendor/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+.streamlit/secrets.toml
+tmp/
+uploads/
+*.log
+master_environmental_dataset*.csv
+Cahier_des_charges_MindShift3.0_GDSC_*.pdf
+

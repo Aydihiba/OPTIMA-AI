@@ -1,0 +1,4 @@
+model_or_api_identifier,platform,capability,supported_format,verification_status,official_source_url,verification_date
+shared-id,Example console,input,image,verified,https://example.test/docs,2026-12-06
+other,,input,image,verified,https://example.test/docs,2026-12-06
+

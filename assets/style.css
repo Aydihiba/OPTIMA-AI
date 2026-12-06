@@ -1,0 +1,18 @@
+.eco-hero {
+  background: radial-gradient(ellipse at 95% 15%, #0B584C, transparent 64%), #0F172A;
+  color: #FFFFFF;
+  border-radius: 1.4rem;
+  padding: clamp(1.6rem, 5vw, 4rem);
+  margin-bottom: .9rem;
+}
+.eco-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(2.1rem, 5vw, 4.25rem);
+  line-height: 1.04;
+  margin: .5rem 0 1rem;
+  letter-spacing: -.05em;
+  padding: 0;
+}
+.eco-hero .eco-accent { color: #6EE7B7; }
+.eco-hero p { color: #E2E8F0; max-width: 39rem; margin-bottom: 0; }
+
